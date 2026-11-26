@@ -27,5 +27,9 @@ $router->add('GET', 'login', 'AuthController', 'loginForm');
 $router->add('POST', 'login', 'AuthController', 'login');
 $router->add('GET', 'logout', 'AuthController', 'logout');
 
+// Dashboard berdasarkan role
+$router->add('GET', 'dashboard/admin', 'DashboardController', 'admin');
+$router->add('GET', 'dashboard/dokter', 'DashboardController', 'dokter');
+
 // Dispatch Router
 $router->dispatch();
