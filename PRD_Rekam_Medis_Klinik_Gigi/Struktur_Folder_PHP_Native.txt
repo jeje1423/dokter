@@ -1,0 +1,67 @@
+STRUKTUR FOLDER PROYEK
+Sistem Informasi Rekam Medis Klinik Gigi — PHP Native
+
+rekam-medis-gigi/
+├── app/
+│   ├── config/
+│   │   ├── database.php
+│   │   └── app.php
+│   ├── core/
+│   │   ├── Database.php
+│   │   ├── Router.php
+│   │   ├── Auth.php
+│   │   ├── Controller.php
+│   │   └── Helper.php
+│   ├── middleware/
+│   │   ├── auth.php
+│   │   └── role.php
+│   ├── controllers/
+│   │   ├── AuthController.php
+│   │   ├── DashboardController.php
+│   │   ├── PasienController.php
+│   │   ├── DokterController.php
+│   │   ├── KunjunganController.php
+│   │   ├── RekamMedisController.php
+│   │   ├── TindakanController.php
+│   │   ├── LaporanController.php
+│   │   └── UserController.php
+│   ├── models/
+│   │   ├── User.php
+│   │   ├── Pasien.php
+│   │   ├── Dokter.php
+│   │   ├── Kunjungan.php
+│   │   ├── RekamMedis.php
+│   │   └── Tindakan.php
+│   └── views/
+│       ├── layouts/
+│       ├── auth/
+│       ├── dashboard/
+│       ├── pasien/
+│       ├── dokter/
+│       ├── kunjungan/
+│       ├── rekam_medis/
+│       ├── tindakan/
+│       ├── laporan/
+│       └── users/
+├── public/
+│   ├── index.php
+│   ├── .htaccess
+│   └── assets/
+│       ├── css/
+│       ├── js/
+│       ├── img/
+│       └── vendor/
+├── database/
+│   ├── schema.sql
+│   └── seed.sql
+├── storage/
+│   └── logs/
+├── tests/
+│   └── blackbox-test-cases.md
+├── .gitignore
+└── README.md
+
+Catatan:
+- Hanya folder public yang menjadi document root web.
+- File konfigurasi, model, controller, dan storage jangan dapat diakses langsung dari browser.
+- Susunan ini adalah rancangan direktori; file implementasi dibuat saat tahap coding.
