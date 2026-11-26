@@ -47,6 +47,13 @@ $router->add('GET', 'dokter/edit', 'DokterController', 'edit');
 $router->add('POST', 'dokter/update', 'DokterController', 'update');
 $router->add('GET', 'dokter/detail', 'DokterController', 'detail');
 
+// Modul Kunjungan (Admin)
+$router->add('GET', 'kunjungan', 'KunjunganController', 'index');
+$router->add('GET', 'kunjungan/create', 'KunjunganController', 'create');
+$router->add('POST', 'kunjungan/store', 'KunjunganController', 'store');
+$router->add('GET', 'kunjungan/detail', 'KunjunganController', 'detail');
+
+
 
 
 // Dispatch Router
