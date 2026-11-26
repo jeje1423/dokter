@@ -39,6 +39,15 @@ $router->add('GET', 'pasien/edit', 'PasienController', 'edit');
 $router->add('POST', 'pasien/update', 'PasienController', 'update');
 $router->add('GET', 'pasien/detail', 'PasienController', 'detail');
 
+// Modul Dokter (Admin)
+$router->add('GET', 'dokter', 'DokterController', 'index');
+$router->add('GET', 'dokter/create', 'DokterController', 'create');
+$router->add('POST', 'dokter/store', 'DokterController', 'store');
+$router->add('GET', 'dokter/edit', 'DokterController', 'edit');
+$router->add('POST', 'dokter/update', 'DokterController', 'update');
+$router->add('GET', 'dokter/detail', 'DokterController', 'detail');
+
+
 
 // Dispatch Router
 $router->dispatch();
