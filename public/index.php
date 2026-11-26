@@ -31,5 +31,14 @@ $router->add('GET', 'logout', 'AuthController', 'logout');
 $router->add('GET', 'dashboard/admin', 'DashboardController', 'admin');
 $router->add('GET', 'dashboard/dokter', 'DashboardController', 'dokter');
 
+// Modul Pasien (Admin)
+$router->add('GET', 'pasien', 'PasienController', 'index');
+$router->add('GET', 'pasien/create', 'PasienController', 'create');
+$router->add('POST', 'pasien/store', 'PasienController', 'store');
+$router->add('GET', 'pasien/edit', 'PasienController', 'edit');
+$router->add('POST', 'pasien/update', 'PasienController', 'update');
+$router->add('GET', 'pasien/detail', 'PasienController', 'detail');
+
+
 // Dispatch Router
 $router->dispatch();
