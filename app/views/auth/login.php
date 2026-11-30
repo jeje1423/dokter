@@ -41,20 +41,21 @@
                     </div>
 
                     <?php if ($error = Helper::getFlash('error')): ?>
-                        <div class="alert alert-danger alert-dismissible fade show small" role="init">
+                        <div class="alert alert-danger alert-dismissible fade show small" role="alert">
                             <?= Helper::e($error) ?>
                             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
                     <?php endif; ?>
 
                     <?php if ($success = Helper::getFlash('success')): ?>
-                        <div class="alert alert-success alert-dismissible fade show small" role="init">
+                        <div class="alert alert-success alert-dismissible fade show small" role="alert">
                             <?= Helper::e($success) ?>
                             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
                     <?php endif; ?>
 
                     <form action="<?= Helper::url('login') ?>" method="POST">
+                        <input type="hidden" name="csrf_token" value="<?= Helper::e(Helper::csrfToken()) ?>">
                         <div class="mb-3">
                             <label for="username" class="form-label small fw-bold">Username</label>
                             <div class="input-group">

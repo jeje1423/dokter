@@ -54,6 +54,11 @@ class Router {
 
         // Jalankan middleware jika ada
         foreach ($matchedRoute['middlewares'] as $middleware) {
+            $requiredRole = null;
+            if (str_starts_with($middleware, 'role:')) {
+                $requiredRole = substr($middleware, 5);
+                $middleware = 'role';
+            }
             $middlewareFile = __DIR__ . "/../middleware/{$middleware}.php";
             if (file_exists($middlewareFile)) {
                 require_once $middlewareFile;

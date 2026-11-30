@@ -1,9 +1,3 @@
-<?php
-/**
- * Skema Database MySQL
- * Sistem Informasi Rekam Medis Klinik Gigi Dinda Dental Smile Jambi
- */
-
 CREATE DATABASE IF NOT EXISTS `db_rekam_medis_gigi` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 USE `db_rekam_medis_gigi`;

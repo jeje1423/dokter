@@ -29,4 +29,12 @@ class Controller {
         echo json_encode($data);
         exit;
     }
+
+    protected function requirePostWithCsrf(): void {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !Helper::verifyCsrf($_POST['csrf_token'] ?? null)) {
+            http_response_code(403);
+            require_once __DIR__ . '/../views/errors/403.php';
+            exit;
+        }
+    }
 }

@@ -1,9 +1,3 @@
-<?php
-/**
- * Data Awal (Seeder) Database
- * Sistem Informasi Rekam Medis Klinik Gigi Dinda Dental Smile Jambi
- */
-
 USE `db_rekam_medis_gigi`;
 
 -- 1. Insert Dokter Default
@@ -16,9 +10,9 @@ INSERT INTO `dokter` (`id`, `nama_dokter`, `no_hp`, `spesialisasi`, `status`) VA
 -- Dokter 1: username 'drdinda' | Password: password123
 -- Dokter 2: username 'drfauzan' | Password: password123
 INSERT INTO `users` (`id`, `dokter_id`, `nama`, `username`, `password`, `role`, `status`) VALUES
-(1, NULL, 'Administrator Klinik', 'admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin', 'aktif'),
-(2, 1, 'drg. Dinda Pratiwi, Sp.KG', 'drdinda', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'dokter', 'aktif'),
-(3, 2, 'drg. Ahmad Fauzan', 'drfauzan', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'dokter', 'aktif');
+(1, NULL, 'Administrator Klinik', 'admin', '$2y$10$Gjr/Ri4ydr9GeBlBG31.A.WmCI4cSh4Cm86JiFODYSJB0LOKgRqLW', 'admin', 'aktif'),
+(2, 1, 'drg. Dinda Pratiwi, Sp.KG', 'drdinda', '$2y$10$Gjr/Ri4ydr9GeBlBG31.A.WmCI4cSh4Cm86JiFODYSJB0LOKgRqLW', 'dokter', 'aktif'),
+(3, 2, 'drg. Ahmad Fauzan', 'drfauzan', '$2y$10$Gjr/Ri4ydr9GeBlBG31.A.WmCI4cSh4Cm86JiFODYSJB0LOKgRqLW', 'dokter', 'aktif');
 
 -- 3. Insert Master Tindakan Default
 INSERT INTO `tindakan` (`id`, `nama_tindakan`, `keterangan`, `status`) VALUES

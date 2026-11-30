@@ -18,7 +18,7 @@ class Database {
             $this->connection = new PDO($dsn, $this->config['username'], $this->config['password'], $this->config['options']);
         } catch (\PDOException $e) {
             error_log("Database Connection Error: " . $e->getMessage());
-            throw new \PDOException("Koneksi database gagal. Silakan periksa konfigurasi.");
+            die("<h1>Error Koneksi Database</h1><p>Aplikasi tidak dapat terhubung ke database. Silakan periksa file konfigurasi atau pastikan server database (MySQL) sudah berjalan.</p>");
         }
     }
 

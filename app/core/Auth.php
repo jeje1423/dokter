@@ -8,8 +8,17 @@ class Auth {
     public static function init(): void {
         if (session_status() === PHP_SESSION_NONE) {
             $config = require __DIR__ . '/../config/app.php';
-            ini_set('session.cookie_httponly', 1);
-            ini_set('session.use_strict_mode', 1);
+            $lifetime = (int)($config['session_lifetime'] ?? 7200);
+            ini_set('session.cookie_httponly', '1');
+            ini_set('session.use_strict_mode', '1');
+            ini_set('session.gc_maxlifetime', (string)$lifetime);
+            session_set_cookie_params([
+                'lifetime' => $lifetime,
+                'path' => '/',
+                'httponly' => true,
+                'samesite' => 'Lax',
+                'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'
+            ]);
             session_start();
         }
     }

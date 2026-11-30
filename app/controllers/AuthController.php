@@ -23,9 +23,7 @@ class AuthController extends Controller {
     }
 
     public function login(): void {
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            $this->redirect('login');
-        }
+        $this->requirePostWithCsrf();
 
         $username = trim($_POST['username'] ?? '');
         $password = $_POST['password'] ?? '';
@@ -53,7 +51,14 @@ class AuthController extends Controller {
         $this->redirectBasedOnRole($user['role']);
     }
 
+    public function logoutForm(): void {
+        $this->view('auth/logout', [
+            'title' => 'Konfirmasi Logout - Klinik Gigi Dinda Dental Smile Jambi'
+        ]);
+    }
+
     public function logout(): void {
+        $this->requirePostWithCsrf();
         Auth::logout();
         Helper::setFlash('success', 'Anda telah berhasil logout.');
         $this->redirect('login');

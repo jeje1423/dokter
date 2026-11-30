@@ -29,6 +29,7 @@ require_once __DIR__ . '/../layouts/header.php';
             <div class="card border-0 shadow-sm rounded-4 bg-white">
                 <div class="card-body p-4">
                     <form action="<?= Helper::url('dokter/update') ?>" method="POST">
+                        <input type="hidden" name="csrf_token" value="<?= Helper::e(Helper::csrfToken()) ?>">
                         <input type="hidden" name="id" value="<?= $dokter['id'] ?>">
                         <div class="row g-3">
                             <div class="col-md-12">

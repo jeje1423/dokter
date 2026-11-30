@@ -5,3 +5,5 @@
 .DS_Store
 Thumbs.db
 vendor/
+/mysql-8/
+*.zip

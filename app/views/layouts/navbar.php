@@ -27,9 +27,12 @@ $currentUser = Auth::user();
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3 mt-2">
                     <li>
-                        <a class="dropdown-item text-danger fw-bold" href="<?= Helper::url('logout') ?>">
-                            <i class="fa-solid fa-right-from-bracket me-2"></i> Logout
-                        </a>
+                        <form action="<?= Helper::url('logout') ?>" method="POST" class="d-inline">
+                            <input type="hidden" name="csrf_token" value="<?= Helper::e(Helper::csrfToken()) ?>">
+                            <button type="submit" class="dropdown-item text-danger fw-bold">
+                                <i class="fa-solid fa-right-from-bracket me-2"></i> Logout
+                            </button>
+                        </form>
                     </li>
                 </ul>
             </li>

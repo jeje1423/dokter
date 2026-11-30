@@ -49,13 +49,19 @@ class KunjunganController extends Controller {
         $requiredRole = 'admin';
         require_once __DIR__ . '/../middleware/auth.php';
         require_once __DIR__ . '/../middleware/role.php';
-
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            $this->redirect('kunjungan');
-        }
+        $this->requirePostWithCsrf();
 
         $pasien_id = (int)($_POST['pasien_id'] ?? 0);
-        $tanggal_kunjungan = trim($_POST['tanggal_kunjungan'] ?? date('Y-m-d H:i:s'));
+        $tanggalInput = trim($_POST['tanggal_kunjungan'] ?? '');
+        $tanggal = DateTime::createFromFormat('Y-m-d\TH:i', $tanggalInput);
+        if ($tanggal !== false) {
+            $tanggal_kunjungan = $tanggal->format('Y-m-d H:i:s');
+        } elseif ($tanggalInput !== '') {
+            $tanggal = DateTime::createFromFormat('Y-m-d H:i:s', $tanggalInput);
+            $tanggal_kunjungan = $tanggal !== false ? $tanggal->format('Y-m-d H:i:s') : date('Y-m-d H:i:s');
+        } else {
+            $tanggal_kunjungan = date('Y-m-d H:i:s');
+        }
         $keluhan_awal = trim($_POST['keluhan_awal'] ?? '');
         $user = Auth::user();
 
@@ -72,7 +78,7 @@ class KunjunganController extends Controller {
 
         $data = [
             'pasien_id' => $pasien_id,
-            'tanggal_kunjungan' => !empty($tanggal_kunjungan) ? $tanggal_kunjungan : date('Y-m-d H:i:s'),
+            'tanggal_kunjungan' => $tanggal_kunjungan,
             'keluhan_awal' => $keluhan_awal,
             'created_by' => $user['id']
         ];
@@ -84,6 +90,18 @@ class KunjunganController extends Controller {
             Helper::setFlash('error', 'Gagal mencatat kunjungan pasien.');
             $this->redirect('kunjungan/create');
         }
+    }
+
+    public function dokterIndex(): void {
+        $requiredRole = 'dokter';
+        require_once __DIR__ . '/../middleware/auth.php';
+        require_once __DIR__ . '/../middleware/role.php';
+
+        $this->view('kunjungan/dokter', [
+            'title' => 'Daftar Kunjungan - Klinik Gigi Dinda Dental Smile Jambi',
+            'user' => Auth::user(),
+            'waitingList' => $this->kunjunganModel->getWaitingList()
+        ]);
     }
 
     public function detail(): void {

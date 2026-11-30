@@ -41,10 +41,15 @@ class PasienController extends Controller {
         require_once __DIR__ . '/../middleware/auth.php';
         require_once __DIR__ . '/../middleware/role.php';
 
+        $autoNoRM = Helper::generateNoRM();
+        while ($this->pasienModel->findByNoRM($autoNoRM)) {
+            $autoNoRM = Helper::generateNoRM();
+        }
+
         $this->view('pasien/create', [
             'title' => 'Tambah Pasien Baru - Klinik Gigi Dinda Dental Smile Jambi',
             'user' => Auth::user(),
-            'autoNoRM' => Helper::generateNoRM()
+            'autoNoRM' => $autoNoRM
         ]);
     }
 
@@ -52,10 +57,7 @@ class PasienController extends Controller {
         $requiredRole = 'admin';
         require_once __DIR__ . '/../middleware/auth.php';
         require_once __DIR__ . '/../middleware/role.php';
-
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            $this->redirect('pasien');
-        }
+        $this->requirePostWithCsrf();
 
         $no_rm = trim($_POST['no_rm'] ?? '');
         $nik = trim($_POST['nik'] ?? '');
@@ -111,10 +113,7 @@ class PasienController extends Controller {
         $requiredRole = 'admin';
         require_once __DIR__ . '/../middleware/auth.php';
         require_once __DIR__ . '/../middleware/role.php';
-
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            $this->redirect('pasien');
-        }
+        $this->requirePostWithCsrf();
 
         $id = (int)($_POST['id'] ?? 0);
         $pasien = $this->pasienModel->findById($id);

@@ -52,7 +52,7 @@ require_once __DIR__ . '/../layouts/header.php';
                                 </div>
                                 <div class="col-sm-6">
                                     <small class="text-muted d-block">Status Akun Login</small>
-                                    <span class="fw-semibold text-dark"><?= ucfirst($dokter['user_status'] ?? '-') ?></span>
+                                    <span class="fw-semibold text-dark"><?= Helper::e(ucfirst($dokter['user_status'] ?? '-')) ?></span>
                                 </div>
                             </div>
                         </div>

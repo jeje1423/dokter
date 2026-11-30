@@ -26,37 +26,37 @@ $currentUrl = $_GET['url'] ?? '';
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= strpos($currentUrl, 'pasien') === 0 ? 'active' : '' ?>" href="#">
+                    <a class="nav-link <?= strpos($currentUrl, 'pasien') === 0 ? 'active' : '' ?>" href="<?= Helper::url('pasien') ?>">
                         <i class="fa-solid fa-injured"></i> Data Pasien
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= strpos($currentUrl, 'dokter') === 0 ? 'active' : '' ?>" href="#">
+                    <a class="nav-link <?= strpos($currentUrl, 'dokter') === 0 ? 'active' : '' ?>" href="<?= Helper::url('dokter') ?>">
                         <i class="fa-solid fa-user-doctor"></i> Data Dokter
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= strpos($currentUrl, 'kunjungan') === 0 ? 'active' : '' ?>" href="#">
+                    <a class="nav-link <?= strpos($currentUrl, 'kunjungan') === 0 ? 'active' : '' ?>" href="<?= Helper::url('kunjungan') ?>">
                         <i class="fa-solid fa-calendar-check"></i> Kunjungan
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= strpos($currentUrl, 'rekam_medis') === 0 ? 'active' : '' ?>" href="#">
+                    <a class="nav-link <?= strpos($currentUrl, 'rekam-medis') === 0 ? 'active' : '' ?>" href="<?= Helper::url('rekam-medis') ?>">
                         <i class="fa-solid fa-notes-medical"></i> Rekam Medis
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= strpos($currentUrl, 'tindakan') === 0 ? 'active' : '' ?>" href="#">
+                    <a class="nav-link <?= strpos($currentUrl, 'tindakan') === 0 ? 'active' : '' ?>" href="<?= Helper::url('tindakan') ?>">
                         <i class="fa-solid fa-stethoscope"></i> Master Tindakan
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= strpos($currentUrl, 'users') === 0 ? 'active' : '' ?>" href="#">
+                    <a class="nav-link <?= strpos($currentUrl, 'users') === 0 ? 'active' : '' ?>" href="<?= Helper::url('users') ?>">
                         <i class="fa-solid fa-users-gear"></i> Manajemen User
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= strpos($currentUrl, 'laporan') === 0 ? 'active' : '' ?>" href="#">
+                    <a class="nav-link <?= strpos($currentUrl, 'laporan') === 0 ? 'active' : '' ?>" href="<?= Helper::url('laporan') ?>">
                         <i class="fa-solid fa-file-lines"></i> Laporan
                     </a>
                 </li>
@@ -67,12 +67,12 @@ $currentUrl = $_GET['url'] ?? '';
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= strpos($currentUrl, 'dokter/kunjungan') === 0 ? 'active' : '' ?>" href="#">
+                    <a class="nav-link <?= strpos($currentUrl, 'dokter/kunjungan') === 0 ? 'active' : '' ?>" href="<?= Helper::url('dokter/kunjungan') ?>">
                         <i class="fa-solid fa-clipboard-list"></i> Daftar Kunjungan
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= strpos($currentUrl, 'dokter/rekam-medis') === 0 ? 'active' : '' ?>" href="#">
+                    <a class="nav-link <?= strpos($currentUrl, 'dokter/rekam-medis') === 0 ? 'active' : '' ?>" href="<?= Helper::url('dokter/rekam-medis') ?>">
                         <i class="fa-solid fa-notes-medical"></i> Rekam Medis Pasien
                     </a>
                 </li>

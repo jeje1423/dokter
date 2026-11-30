@@ -43,7 +43,7 @@
                                                     <strong>Diagnosis:</strong> <?= Helper::e($r['diagnosis']) ?><br>
                                                     <small class="text-muted">Pemeriksaan: <?= Helper::e($r['hasil_pemeriksaan']) ?></small>
                                                 <?php else: ?>
-                                                    <span class="text-muted italic">Belum diperiksa / Belum ada rekam medis</span>
+                                                    <span class="text-muted fst-italic">Belum diperiksa / Belum ada rekam medis</span>
                                                 <?php endif; ?>
                                             </td>
                                             <td><?= Helper::e($r['nama_dokter'] ?? '-') ?></td>

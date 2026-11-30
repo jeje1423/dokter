@@ -52,7 +52,7 @@
                             <ul class="pagination justify-content-center">
                                 <?php for ($i = 1; $i <= $totalPages; $i++): ?>
                                     <li class="page-item <?= $i === $page ? 'active' : '' ?>">
-                                        <a class="page-link" href="<?= Helper::url('pasien?page=' . $i . '&search=' . urlencode($search)) ?>"><?= $i ?></a>
+                                        <a class="page-link" href="<?= Helper::url('pasien?page=' . $i . '&amp;search=' . urlencode($search)) ?>"><?= $i ?></a>
                                     </li>
                                 <?php endfor; ?>
                             </ul>

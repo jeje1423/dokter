@@ -43,15 +43,13 @@ class DokterController extends Controller {
         $requiredRole = 'admin';
         require_once __DIR__ . '/../middleware/auth.php';
         require_once __DIR__ . '/../middleware/role.php';
-
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            $this->redirect('dokter');
-        }
+        $this->requirePostWithCsrf();
 
         $nama_dokter = trim($_POST['nama_dokter'] ?? '');
         $no_hp = trim($_POST['no_hp'] ?? '');
         $spesialisasi = trim($_POST['spesialisasi'] ?? '');
-        $status = trim($_POST['status'] ?? 'aktif');
+        $statusInput = trim($_POST['status'] ?? 'aktif');
+        $status = in_array($statusInput, ['aktif', 'nonaktif'], true) ? $statusInput : 'aktif';
         $username = trim($_POST['username'] ?? '');
         $password = $_POST['password'] ?? '';
 
@@ -79,7 +77,6 @@ class DokterController extends Controller {
             $this->redirect('dokter/create');
         }
     }
-}
 
     public function edit(): void {
         $requiredRole = 'admin';
@@ -105,10 +102,7 @@ class DokterController extends Controller {
         $requiredRole = 'admin';
         require_once __DIR__ . '/../middleware/auth.php';
         require_once __DIR__ . '/../middleware/role.php';
-
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            $this->redirect('dokter');
-        }
+        $this->requirePostWithCsrf();
 
         $id = (int)($_POST['id'] ?? 0);
         $dokter = $this->dokterModel->findById($id);
@@ -121,7 +115,8 @@ class DokterController extends Controller {
         $nama_dokter = trim($_POST['nama_dokter'] ?? '');
         $no_hp = trim($_POST['no_hp'] ?? '');
         $spesialisasi = trim($_POST['spesialisasi'] ?? '');
-        $status = trim($_POST['status'] ?? 'aktif');
+        $statusInput = trim($_POST['status'] ?? 'aktif');
+        $status = in_array($statusInput, ['aktif', 'nonaktif'], true) ? $statusInput : 'aktif';
         $username = trim($_POST['username'] ?? '');
         $password = $_POST['password'] ?? '';
 
